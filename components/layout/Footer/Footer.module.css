@@ -1419,3 +1419,106 @@
     transition: none;
   }
 }
+
+
+/* =========================================================
+   COPYRIGHT BAR — tagline (left) · © (center) · credit (right)
+   ========================================================= */
+
+.copyright > .copyLeft {
+  position: absolute;
+
+  left: 56px;
+  right: auto;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #fff;
+
+  white-space: nowrap;
+}
+
+.copyright > .copyRight {
+  position: absolute;
+
+  right: 24px;
+  left: auto;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #fff;
+
+  white-space: nowrap;
+}
+
+.copyLink {
+  color: #fff;
+
+  text-decoration: none;
+}
+
+.copyLink:hover,
+.copyLink:focus-visible {
+  text-decoration: underline;
+}
+
+.copyright > .copyCenter {
+  text-align: center;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .copyright > .copyLeft {
+    left: 46px;
+  }
+
+  .copyright > .copyRight {
+    right: 19px;
+  }
+}
+
+/* Mobile: not enough width for 3 items in a row, so stack them centered */
+@media (max-width: 768px) {
+  .copyright {
+    flex-direction: column;
+    gap: 3px;
+
+    padding: 10px 16px;
+  }
+
+  .copyright::before {
+    display: none;
+  }
+
+  .copyright > .copyLeft,
+  .copyright > .copyRight {
+    position: static;
+    transform: none;
+
+    width: auto;
+
+    font-size: inherit;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .copyright > .copyLeft .copyImage {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .copyright > .copyCenter {
+    order: 1;
+  }
+
+  .copyright > .copyRight {
+    order: 2;
+  }
+
+  .copyright > .copyLeft {
+    order: 3;
+  }
+}

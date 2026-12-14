@@ -8,11 +8,11 @@ import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
 
 const links = [
-  ["Home","/"],
-  ["How It Works", "/how-it-works"],
-  ["Features","/features"],
-  ["Blogs", "/blogs"],
+  ["Home", "/"],
   ["About Us", "/about"],
+  ["How It Works", "/how-it-works"],
+  ["Features", "/features"],
+  ["Blogs", "/blogs"],
   ["Contact Us", "/contact"]
 ] as const;
 
@@ -65,7 +65,7 @@ export default function Header() {
   const headerClass = [
     styles.siteHeader,
     scrolled ? styles.isScrolled : "",
-      menuOpen ? styles.menuIsOpen : "",
+    menuOpen ? styles.menuIsOpen : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -202,12 +202,12 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
           >
             <span>Download App</span>
-             <Image
-                                src="/images/paw-white.png"
-                                alt=""
-                                width={29}
-                                height={29}
-                              />
+            <Image
+              src="/images/paw-white.png"
+              alt=""
+              width={29}
+              height={29}
+            />
           </Link>
         </nav>
       </div>

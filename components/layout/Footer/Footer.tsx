@@ -115,13 +115,29 @@ export default function Footer() {
         />
         {/* Copyright */}
         <div className={styles.copyright}>
-          <span>© 2026 PetCard. All rights reserved.</span>
-          <span>Made for every little paw <img
-            className={styles.copyImage}
-            src="/images/paw-white.png"
-            width={20}
-            height={20}
-          /> </span>
+          <span className={styles.copyLeft}>
+            Made for every little paw
+            <img
+              className={styles.copyImage}
+              src="/images/paw-white.png"
+              alt=""
+              width={20}
+              height={20}
+            />
+          </span>
+          <span className={styles.copyCenter}>
+            © 2026 PetCard. All rights reserved.
+          </span>
+          <span className={styles.copyRight}>
+            <a
+              href="https://visezy.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.copyLink}
+            >
+              Designed and Developed by Visezy Solutions PVT LTD
+            </a>
+          </span>
         </div>
       </div>
     </footer>
