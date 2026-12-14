@@ -1,7 +1,7 @@
 .chatTrigger {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: 54px;
 
   z-index: 99990;
 
@@ -97,7 +97,7 @@
 .chatWindow {
   position: fixed;
   right: 24px;
-  bottom: 98px;
+  bottom: 128px;
 
   z-index: 99989;
 
@@ -670,7 +670,7 @@
 @media (max-width: 768px) {
   .chatTrigger {
     right: 18px;
-    bottom: 18px;
+    bottom: 48px;
 
     width: 58px;
     height: 58px;
@@ -678,7 +678,7 @@
 
   .chatWindow {
     right: 16px;
-    bottom: 88px;
+    bottom: 118px;
 
     width: min(380px, calc(100vw - 32px));
     height: min(600px, calc(100vh - 115px));
@@ -694,7 +694,7 @@
 @media (max-width: 480px) {
   .chatTrigger {
     right: 15px;
-    bottom: 15px;
+    bottom: 45px;
 
     width: 55px;
     height: 55px;
@@ -702,7 +702,7 @@
 
   .chatWindow {
     right: 10px;
-    bottom: 80px;
+    bottom: 110px;
 
     width: calc(100vw - 20px);
     height: min(620px, calc(100vh - 100px));
@@ -751,7 +751,7 @@
 @media (min-width: 1920px) {
   .chatTrigger {
     right: 34px;
-    bottom: 34px;
+    bottom: 64px;
 
     width: 72px;
     height: 72px;
@@ -759,7 +759,7 @@
 
   .chatWindow {
     right: 34px;
-    bottom: 120px;
+    bottom: 150px;
 
     width: 450px;
     height: 700px;
@@ -811,7 +811,7 @@
 @media (min-width: 2560px) {
   .chatTrigger {
     right: 45px;
-    bottom: 45px;
+    bottom: 75px;
 
     width: 82px;
     height: 82px;
@@ -819,7 +819,7 @@
 
   .chatWindow {
     right: 45px;
-    bottom: 145px;
+    bottom: 175px;
 
     width: 520px;
     height: 790px;

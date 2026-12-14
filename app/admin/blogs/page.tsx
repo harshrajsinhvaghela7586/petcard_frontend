@@ -482,13 +482,23 @@ export default function AdminBlogsPage() {
      FEATURED / POPULAR
   ===================================================== */
 
+  /*
+   * Slots already used by OTHER blogs. When editing a blog that
+   * already holds a slot, that slot belongs to this blog, so it
+   * must not count against the limit (otherwise a blog that is
+   * Featured/Popular could never be switched or re-saved).
+   */
   const featuredUnavailable =
     !form.isFeatured &&
-    stats.featured >= 1;
+    stats.featured -
+      (editingBlog?.isFeatured ? 1 : 0) >=
+      1;
 
   const popularUnavailable =
     !form.isPopular &&
-    stats.popular >= 4;
+    stats.popular -
+      (editingBlog?.isPopular ? 1 : 0) >=
+      4;
 
   const handleFeaturedChange = () => {
     if (
@@ -1986,7 +1996,7 @@ export default function AdminBlogsPage() {
 
                       <b>
                         {stats.featured}/1
-                        used
+                        used{featuredUnavailable ? " — remove it from the other blog first" : ""}
                       </b>
                     </button>
 
@@ -2022,7 +2032,7 @@ export default function AdminBlogsPage() {
 
                       <b>
                         {stats.popular}/4
-                        used
+                        used{popularUnavailable ? " — remove one from another blog first" : ""}
                       </b>
                     </button>
 

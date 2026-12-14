@@ -24,6 +24,13 @@ const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:5000/api";
 
+/* Backend may send flags as true/false, "true"/"false" or 1/0 */
+const flagOn = (value: unknown) =>
+  value === true || value === "true" || value === 1 || value === "1";
+
+const flagOff = (value: unknown) =>
+  value === false || value === "false" || value === 0 || value === "0";
+
 const BACKEND_URL = API_URL.replace(
   /\/api\/?$/,
   ""
@@ -265,41 +272,49 @@ export default function Blogs() {
       try {
         setLoading(true);
 
-        const response = await fetch(
-          `${API_URL}/blogs`,
-          {
+        /*
+         * Backend paginates /blogs (default 10, max 50), so a Featured or
+         * Popular blog that is older than the latest posts would never be
+         * returned. Ask for Featured and Popular explicitly, plus the latest
+         * posts for Fresh Reads, and merge them without duplicates.
+         */
+        const requestBlogs = async (query: string): Promise<Blog[]> => {
+          const response = await fetch(`${API_URL}/blogs?${query}`, {
             method: "GET",
             signal: controller.signal,
             cache: "no-store",
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to fetch blogs.");
           }
-        );
 
-        if (!response.ok) {
-          throw new Error(
-            "Failed to fetch blogs."
-          );
-        }
+          const data = await response.json();
 
-        const data =
-          await response.json();
-
-        /*
-         * Backend normally returns:
-         * {
-         *   success: true,
-         *   blogs: [...]
-         * }
-         *
-         * This also safely handles
-         * direct array response.
-         */
-
-        const blogList: Blog[] =
-          Array.isArray(data)
+          return Array.isArray(data)
             ? data
             : Array.isArray(data?.blogs)
               ? data.blogs
               : [];
+        };
+
+        const [latest, featuredList, popularList] = await Promise.all([
+          requestBlogs("limit=50"),
+          requestBlogs("featured=true&limit=1").catch(() => [] as Blog[]),
+          requestBlogs("popular=true&limit=4").catch(() => [] as Blog[]),
+        ]);
+
+        const merged = new Map<string, Blog>();
+
+        [...featuredList, ...popularList, ...latest].forEach((blog) => {
+          const key = String(blog._id || blog.slug);
+
+          if (!merged.has(key)) {
+            merged.set(key, blog);
+          }
+        });
+
+        const blogList: Blog[] = Array.from(merged.values());
 
         /*
          * Only active blogs should be visible
@@ -312,7 +327,7 @@ export default function Blogs() {
         const activeBlogs =
           blogList.filter(
             (blog) =>
-              blog.isActive !== false &&
+              !flagOff(blog.isActive) &&
               blog.status !== "pending" &&
               blog.status !== "rejected"
           );
@@ -361,7 +376,7 @@ export default function Blogs() {
       return (
         blogs.find(
           (blog) =>
-            blog.isFeatured === true
+            flagOn(blog.isFeatured)
         ) || null
       );
     }, [blogs]);
@@ -380,7 +395,7 @@ export default function Blogs() {
       return blogs
         .filter(
           (blog) =>
-            blog.isPopular === true
+            flagOn(blog.isPopular)
         )
         .sort(
           (a, b) =>
@@ -401,7 +416,7 @@ export default function Blogs() {
   ===================================================== */
   const freshReads = useMemo(() => {
     return [...blogs]
-      .filter((blog) => blog.isFeatured === false && blog.isPopular === false)
+      .filter((blog) => !flagOn(blog.isFeatured) && !flagOn(blog.isPopular))
       .sort(
         (a, b) =>
           getBlogDate(b) -
