@@ -785,7 +785,7 @@ export default function Testimonials() {
 
             <p>
               Have thoughts after exploring
-              PETCARD?
+              PETCARD?{" "}
               <br
                 className={
                   styles.desktopBreak

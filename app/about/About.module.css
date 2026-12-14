@@ -8735,3 +8735,236 @@ width: 200px !important;
     border-radius: 13px !important;
   }
 }
+
+
+/* =========================================================
+   MOBILE PRE-FOOTER CTA  (added — only affects <= 640px)
+   Stacked layout: pets on top, text centered, buttons below.
+   Desktop / laptop / tablet rules above are untouched.
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  .finalDownload {
+    padding: 20px 0 36px !important;
+  }
+
+  .finalDownload .finalDownloadCard {
+    width: calc(100% - 32px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 14px !important;
+    padding: 16px 18px 24px !important;
+
+    border-radius: 24px !important;
+    overflow: visible !important;
+  }
+
+  .finalDownload .finalDownloadCard:hover {
+    transform: none !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalPets {
+    order: 1;
+    position: relative !important;
+
+    width: 100% !important;
+    max-width: 320px !important;
+    height: 150px !important;
+
+    margin: 0 auto 0 !important;
+    padding: 0 !important;
+
+    align-self: center !important;
+    transform: none !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalPetsImage {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain !important;
+    object-position: center bottom !important;
+
+    transform: none !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalCopy {
+    order: 2;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    text-align: center !important;
+    transform: none !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalCopy h2 {
+    font-size: clamp(21px, 6.2vw, 26px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em !important;
+
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalCopy p {
+    max-width: 320px !important;
+    margin: 8px auto 0 !important;
+
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+
+    white-space: normal !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalCopy p br {
+    display: none !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons {
+    order: 3;
+
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    /* always two buttons side by side, same height */
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+
+    gap: 10px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons > * {
+    flex: 1 1 0 !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 46px !important;
+
+    margin: 0 !important;
+    padding: 8px 10px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeBadge {
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding: 6px 8px !important;
+    border-radius: 12px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeIconImage {
+    flex: 0 0 auto !important;
+    width: 24px !important;
+    height: 26px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeText {
+    min-width: 0 !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeText small {
+    font-size: 9px !important;
+    white-space: nowrap !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeText b {
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .finalDownload .finalDownloadCard {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons {
+    gap: 8px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons > * {
+    font-size: 12.5px !important;
+    padding: 8px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeBadge {
+    gap: 5px !important;
+    padding: 6px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeIconImage {
+    width: 22px !important;
+    height: 24px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeText small {
+    font-size: 8px !important;
+  }
+
+  .finalDownload .finalDownloadCard .finalButtons .storeText b {
+    font-size: 13px !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE — TIGHTER SECTION SPACING (added — <= 640px)
+   Only reduces the big vertical gaps between sections.
+   ========================================================= */
+@media (max-width: 640px) {
+  .statsSection {
+    padding-bottom: 24px !important;
+  }
+
+  .storySection {
+    padding-top: 36px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .storyIntro {
+    margin-bottom: 26px !important;
+  }
+
+  .storyQuote {
+    margin-top: 20px !important;
+  }
+
+  .missionSection {
+    padding-top: 0 !important;
+    padding-bottom: 36px !important;
+  }
+
+  .missionContent {
+    margin-bottom: 28px !important;
+  }
+
+  .closingSection {
+    padding-bottom: 36px !important;
+  }
+}

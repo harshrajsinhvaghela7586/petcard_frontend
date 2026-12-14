@@ -27,17 +27,13 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Phone",
-    description: "Official phone number will be added here",
+    description: "+91 78198 83898",
+    href: "tel:+917819883898",
   },
   {
     icon: MapPin,
     title: "Location",
-    description: "Official business address will be added here",
-  },
-  {
-    icon: Clock,
-    title: "Hours",
-    description: "Official working hours will be added here",
+    description: "Visezy Solutions Private Limited, H.No-84, Chandar Nagar, Dehradun City, Dehradun, Uttarakhand 248001, India",
   },
 ];
 

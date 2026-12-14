@@ -21,6 +21,7 @@ const petWorldLinks = [
 const legalLinks = [
   ["Privacy Policy", "/privacy"],
   ["Terms & Conditions", "/terms"],
+  ["Delete Account", "/delete-account"],
 
 ] as const;
 
