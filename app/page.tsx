@@ -1083,7 +1083,7 @@ export default function Home() {
 
             <p>
              Bring your pet's care, memories, and little  moments together 
-              <br className={styles.desktopBreak} />
+              {" "}<br className={styles.desktopBreak} />
              with PETCARD.
             </p>
 

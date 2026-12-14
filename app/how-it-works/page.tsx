@@ -409,7 +409,7 @@ export default function HowItWorks() {
 
             <p>
               Have thoughts after exploring PETCARD? We'd love
-              <br className={styles.desktopBreak} />
+              {" "}<br className={styles.desktopBreak} />
               to hear what you think.
             </p>
 

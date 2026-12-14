@@ -10,6 +10,8 @@ import {
   Mail,
   PawPrint,
   ShieldCheck,
+  Sparkles,
+  Trash2,
   UserRound,
 } from "lucide-react";
 import { useEffect } from "react";
@@ -24,13 +26,14 @@ const sections = [
     icon: Database,
     title: "Information We Collect",
     intro:
-      "PetCard may collect information that helps us provide, maintain and improve the website and app experience.",
+      "When you use the PetCard app and website, the following information may be collected and stored.",
     items: [
-      "Account and profile information such as name, email address and other details provided during registration.",
-      "Pet information such as pet name, profile details, health-related information, vaccination records, reminders and other information you choose to add.",
-      "Information submitted through forms, support requests, feedback or other direct interactions with PetCard.",
-      "Technical and device information such as browser type, device information, usage activity and diagnostic information where applicable.",
-      "Analytics and performance information used to understand how the website and app are used and to improve the overall experience.",
+      "Account information: your name, email address and an optional phone number. If you sign in with Google, we receive your name and email address from Google.",
+      "Location text: the city, area or address text you choose to enter in your profile. We do not track your device location in the background.",
+      "Pet information: pet profiles, health and vaccination records, tasks and reminders, memories, and other details you choose to add about your pets.",
+      "Photos you upload, such as pet, profile and memory photos, which are stored with our image service provider (Cloudinary).",
+      "Push notification token and time zone: used to deliver reminders and notifications at the right local time.",
+      "Messages you send to the in-app pet assistant, and any support requests or feedback you send us.",
     ],
   },
   {
@@ -38,63 +41,95 @@ const sections = [
     icon: UserRound,
     title: "How We Use Information",
     intro:
-      "Information may be used to operate the PetCard experience, support users and improve our products and services.",
+      "We use your information only to run PetCard and to look after you and your pets better.",
     items: [
-      "To create and manage user accounts and pet profiles.",
-      "To provide features such as digital pet identity, health records, reminders, pet information and related services.",
-      "To respond to questions, support requests, feedback and other communications.",
-      "To maintain, secure, troubleshoot and improve the website, application and overall user experience.",
-      "To understand product usage and improve features, performance and reliability.",
-      "To meet applicable legal, security and operational requirements where required.",
+      "To create and manage your account and your pet profiles.",
+      "To provide features such as pet health records, tasks, reminders, memories and the digital pet identity.",
+      "To send push notifications and reminders that you have enabled.",
+      "To answer your questions through the in-app pet assistant and to respond to support requests.",
+      "To keep the service secure, fix problems and improve reliability.",
+      "To meet legal obligations where required.",
     ],
   },
   {
     number: "03",
-    icon: LockKeyhole,
-    title: "Data Security",
+    icon: Sparkles,
+    title: "AI Assistant & Google Sign-In",
     intro:
-      "PetCard aims to handle user and pet information responsibly and to apply reasonable measures to protect information from unauthorized access, misuse or loss.",
+      "PetCard uses Google services for two optional features.",
     items: [
-      "Access to information should be limited to authorized systems, personnel or service providers where necessary.",
-      "Reasonable technical and organizational safeguards may be used to help protect information.",
-      "No online service can guarantee absolute security, so users should also take reasonable steps to protect account credentials and access.",
+      "Google Gemini (Google AI) powers the in-app pet assistant. When you ask it a question, your message and the pet details needed to answer it are sent to Google to generate a reply.",
+      "Google Sign-In lets you log in with your Google account. Google verifies your identity and shares your name and email address with us. We never receive your Google password.",
+      "Use of these Google services is also subject to Google's own privacy policy.",
+      "Please avoid entering sensitive personal information that is not related to your pet in the assistant.",
     ],
   },
   {
     number: "04",
     icon: ShieldCheck,
-    title: "Sharing & Disclosure",
+    title: "Service Providers & Sharing",
     intro:
-      "PetCard does not intend to use or disclose personal information beyond what is reasonably required to operate the service, support users and meet applicable obligations.",
+      "We share information only with the service providers that help us run PetCard. They process data only to provide their service to us.",
     items: [
-      "Information may be shared with trusted service providers when necessary to host, operate, secure, analyze or support the PetCard service.",
-      "Information may be disclosed when required by applicable law, regulation, legal process or to protect the rights, safety and security of users or the service.",
-      "Where third-party services are used, their handling of information may also be subject to their own privacy terms and policies.",
+      "Expo (Expo Push Service) and Google Firebase Cloud Messaging (FCM): deliver push notifications and reminders. They receive a device push token and the notification text.",
+      "Google Gemini (Google AI): answers questions you ask the in-app pet assistant.",
+      "Cloudinary: stores and delivers the photos you upload.",
+      "Google Sign-In: verifies your identity if you choose to sign in with Google.",
+      "Hosting and database providers (Render and MongoDB): store your account and pet data on our behalf.",
+      "Email provider: sends verification codes and account emails.",
+      "We do not use third-party advertising, we do not use analytics or crash-reporting services that track you across apps, and we do not sell your personal data. We may disclose information if required by law or to protect the rights and safety of users or the service.",
     ],
   },
   {
     number: "05",
-    icon: FileText,
-    title: "Your Choices & Rights",
+    icon: LockKeyhole,
+    title: "Data Security",
     intro:
-      "Depending on applicable law and the final PetCard product policy, users may have choices regarding the information they provide and how it is handled.",
+      "We take reasonable measures to protect your information from unauthorized access, misuse or loss.",
     items: [
-      "You may be able to review or update certain profile and pet information through the product.",
-      "You may contact PetCard regarding questions, corrections or requests relating to your information.",
-      "You may choose not to provide certain optional information, although some features may require specific information to function.",
-      "Requests relating to account deletion or data removal will be handled according to the final PetCard data-retention and deletion policy and applicable law.",
+      "Access to information is limited to authorized systems, personnel and service providers where necessary.",
+      "Reasonable technical and organizational safeguards are used to help protect information.",
+      "No online service can guarantee absolute security, so please also protect your login credentials.",
     ],
   },
   {
     number: "06",
+    icon: Trash2,
+    title: "Data Retention & Account Deletion",
+    intro:
+      "We keep your information for as long as your account is active. You can ask us to delete your account and data at any time.",
+    items: [
+      "In the app: open Settings, then Delete Account, and confirm.",
+      "By email: write to info@petcard.in from your registered email address with the subject \"Delete my account\". Full steps are on the Delete Account page.",
+      "When an account is deleted, we remove your account, owned pets, health records, tasks, memories, photos and push tokens.",
+      "Deletion is completed within 30 days of your request.",
+    ],
+    link: { href: "/delete-account", label: "Open the Delete Account page" },
+  },
+  {
+    number: "07",
+    icon: FileText,
+    title: "Your Choices & Rights",
+    intro:
+      "You stay in control of the information you share with PetCard.",
+    items: [
+      "You can review and update your profile and pet information inside the app.",
+      "You can choose not to provide optional information such as your phone number, although some features may need specific information to work.",
+      "You can turn push notifications off in your phone settings at any time.",
+      "You can contact us to ask questions or to request corrections or deletion of your information.",
+    ],
+  },
+  {
+    number: "08",
     icon: Mail,
     title: "Contact",
     intro:
-      "For privacy-related questions, requests or concerns, please contact the PetCard team using the official support email below.",
+      "PetCard is operated by Visezy Solutions Private Limited. For privacy questions or requests, please contact us.",
     items: [
+      "Company: Visezy Solutions Private Limited",
       "Email: info@petcard.in",
-      "For account, privacy or data-related requests, please include enough information for the PetCard team to understand and process your request.",
-      "The final production version of this page should include any additional official legal contact details required by PetCard.",
+      "Phone: +91 78198 83898",
+      "Address: H.No-84, Chandar Nagar, Dehradun City, Dehradun, Uttarakhand 248001, India",
     ],
   },
 ];
@@ -210,11 +245,7 @@ export default function Privacy() {
               </h1>
 
               <p>
-                PetCard is committed to building a simple, useful and
-                responsible pet-care experience. This page explains the types
-                of information that may be handled through the PetCard website
-                and application and the general purposes for which that
-                information may be used.
+                This Privacy Policy explains what information the PetCard app and website collect, why we use it, who we share it with, how long we keep it and how you can delete your account. PetCard is operated by Visezy Solutions Private Limited.
               </p>
 
               <div className={styles.heroActions}>
@@ -262,7 +293,7 @@ export default function Privacy() {
 
                 <div className={styles.trustStats}>
                   <div>
-                    <strong>06</strong>
+                    <strong>{String(sections.length).padStart(2, "0")}</strong>
                     <span>
                       Policy
                       <br />
@@ -271,7 +302,7 @@ export default function Privacy() {
                   </div>
 
                   <div>
-                    <strong>18</strong>
+                    <strong>{sections.reduce((n, x) => n + x.items.length, 0)}</strong>
                     <span>
                       Key
                       <br />
@@ -313,15 +344,10 @@ export default function Privacy() {
           </div>
 
           <div>
-            <span>Important Notice</span>
+            <span>Last Updated</span>
 
             <p>
-              This page currently contains draft promotional-site content.
-              Before production launch, it should be replaced or reviewed
-              against the officially approved PetCard Privacy Policy,
-              including the final data practices, legal requirements,
-              retention periods, third-party services and user rights
-              applicable to the product.
+              Last updated: 14 December 2026. This policy applies to the PetCard mobile app and the petcard.in website, operated by Visezy Solutions Private Limited, H.No-84, Chandar Nagar, Dehradun, Uttarakhand 248001, India. Questions: info@petcard.in.
             </p>
           </div>
 
@@ -391,6 +417,14 @@ export default function Privacy() {
                         </div>
                       ))}
                     </div>
+
+                    {"link" in section && section.link ? (
+                      <p className={styles.intro} style={{ marginTop: 16 }}>
+                        <Link href={section.link.href}>
+                          <strong>{section.link.label} →</strong>
+                        </Link>
+                      </p>
+                    ) : null}
                   </div>
 
                   {/* Decorative Paw */}
@@ -450,7 +484,7 @@ export default function Privacy() {
             <p>
              For privacy-related questions or requests, reach out to the
                
-              <br className={styles.desktopBreak} />
+              {" "}<br className={styles.desktopBreak} />
              PetCard team using the official support email.
             </p>
 

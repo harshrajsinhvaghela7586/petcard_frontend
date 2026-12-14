@@ -90,7 +90,7 @@ export default function FAQ() {
 
             <p>
                We&apos;re here to help you understand the
-              <br className={styles.desktopBreak} />
+              {" "}<br className={styles.desktopBreak} />
             PetCard experience better.
             </p>
 

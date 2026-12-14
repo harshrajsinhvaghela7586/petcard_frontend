@@ -74,6 +74,7 @@ const sections = [
       "The Privacy Policy should be reviewed together with these Terms of Service.",
       "PetCard aims to use reasonable measures to protect information handled through the service.",
       "Users should protect their own login credentials and take reasonable steps to prevent unauthorized account access.",
+      "You can delete your account at any time from Settings in the app or by following the steps on the Delete Account page.",
       "Additional terms may apply where third-party services, payment systems, app stores or external platforms are involved.",
     ],
   },
@@ -99,9 +100,11 @@ const sections = [
     intro:
       "For questions about these Terms of Service, support requests or other concerns relating to PetCard, please contact the PetCard team.",
     items: [
+      "PetCard is operated by Visezy Solutions Private Limited.",
       "Email: info@petcard.in",
+      "Phone: +91 78198 83898",
+      "Address: H.No-84, Chandar Nagar, Dehradun City, Dehradun, Uttarakhand 248001, India",
       "When contacting support, provide enough context for the team to understand your request and respond appropriately.",
-      "The final production version of these terms should include any additional official legal, company or jurisdiction-specific information required by PetCard.",
     ],
   },
 ];
@@ -329,15 +332,8 @@ export default function Terms() {
             <span>Important Terms Notice</span>
 
             <p>
-              This page currently contains draft
-              promotional-site content. Before
-              production launch, it should be reviewed
-              and replaced where necessary with the
-              officially approved PetCard Terms of
-              Service, including any applicable legal
-              requirements, jurisdiction, product-specific
-              conditions and final company policies.
-            </p>
+              Last updated: 14 December 2026. These Terms of Service apply to the PetCard mobile app and the petcard.in website, operated by Visezy Solutions Private Limited, Dehradun, Uttarakhand, India.
+              </p>
           </div>
 
           <PawPrint
@@ -464,9 +460,9 @@ export default function Terms() {
              For questions, clarification or
                   support relating to the PetCard service or
                   
-              <br className={styles.desktopBreak} />
+              {" "}<br className={styles.desktopBreak} />
              these Terms of Service,
-                  contact the PetCard team at the <br className={styles.desktopBreak} />
+                  contact the PetCard team at the {" "}<br className={styles.desktopBreak} />
                   official email address below.
             </p>
 
